@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f0e7">
+  <meta name="description" content="masa depanmu" - Catatan keuangan dan tabungan pribadi.">
+  <title>made in cipa | Personal money</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">E.</div>
+    <div>
+      <h2>masa depanmu</h2>
+      <span>demi cepat sukses</span>
+    </div>
+  </div>
+  <div class="top-date" id="today">Memuat tanggal...</div>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <span class="eyebrow">WELCOME TO YOUR PRIVATE FINANCE</span>
+    <h1>Tabungan pintar,<br><i>live with me sebagai asistenmu.</i></h1>
+    <p>Catat setiap langkah kecil menuju impian finansialmu.</p>
+  </section>
+
+  <!-- SALDO UTAMA -->
+
+  <section class="main-card">
+    <div class="card-top">
+      <span>✧ YOUR TOTAL BALANCE</span>
+      <span class="account-label">PRIVATE ACCOUNT</span>
+    </div>
+
+    <h2 id="balance">Rp 0</h2>
+
+    <div class="card-bottom">
+      <span>creat by cipa</span>
+      <span>✦ 2026</span>
+    </div>
+  </section>
+
+  <!-- STATISTIK -->
+
+  <section class="stats-grid">
+
+    <div class="stat-card">
+      <div class="stat-heading">
+        <span class="stat-symbol income-symbol">↗</span>
+        <span>PEMASUKAN</span>
+      </div>
+      <h3 id="income">Rp 0</h3>
+      <small>Total uang masuk</small>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-heading">
+        <span class="stat-symbol expense-symbol">↘</span>
+        <span>PENGELUARAN</span>
+      </div>
+      <h3 id="expense">Rp 0</h3>
+      <small>Total uang keluar</small>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-heading">
+        <span class="stat-symbol saving-symbol">♡</span>
+        <span>TABUNGAN</span>
+      </div>
+      <h3 id="savings">Rp 0</h3>
+      <small>Total uang ditabung</small>
+    </div>
+
+  </section>
+
+  <!-- FORM TRANSAKSI -->
+
+  <section class="panel" id="add-transaction">
+
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">MONEY MANAGEMENT</span>
+        <h2>Tambah Transaksi</h2>
+      </div>
+      <span class="decorative">✧</span>
+    </div>
+
+    <form id="transactionForm">
+
+      <div class="form-group">
+        <label for="type">Jenis transaksi</label>
+        <select id="type" required>
+          <option value="income">Pemasukan</option>
+          <option value="expense">Pengeluaran</option>
+          <option value="saving">Menabung</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="amount">Nominal uang (Rupiah)</label>
+        <div class="amount-wrapper">
+          <span>Rp</span>
+          <input
+            type="number"
+            id="amount"
+            placeholder="Contoh: 50000"
+            min="1"
+            step="1"
+            required
+          >
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="description">Keterangan transaksi</label>
+        <input
+          type="text"
+          id="description"
+          placeholder="Contoh: Uang jajan, gaji, belanja..."
+          maxlength="80"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="date">Tanggal transaksi</label>
+        <input type="date" id="date" required>
+      </div>
+
+      <button type="submit" class="primary-button">
+        + SIMPAN TRANSAKSI
+      </button>
+
+      <p class="form-note">✧ Semua catatan tersimpan secara otomatis.</p>
+
+    </form>
+  </section>
+
+  <!-- TARGET TABUNGAN -->
+
+  <section class="panel">
+
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">YOUR FINANCIAL DREAM</span>
+        <h2>Target Tabungan</h2>
+      </div>
+      <span class="decorative">♡</span>
+    </div>
+
+    <div class="form-group">
+      <label for="goalInput">Target tabungan (Rupiah)</label>
+      <div class="goal-input">
+        <div class="amount-wrapper">
+          <span>Rp</span>
+          <input
+            type="number"
+            id="goalInput"
+            min="1"
+            step="1"
+            placeholder="Contoh: 1000000"
+          >
+        </div>
+        <button type="button" id="saveGoal" class="secondary-button">
+          SIMPAN
+        </button>
+      </div>
+    </div>
+
+    <div class="progress-details">
+      <span>Pencapaian tabungan</span>
+      <strong id="progressText">0%</strong>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressBar"></div>
+    </div>
+
+    <div class="goal-summary">
+      <span id="goalCaption">Ayo mulai menabung!</span>
+    </div>
+
+  </section>
+
+  <!-- RIWAYAT -->
+
+  <section class="panel">
+
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">YOUR FINANCIAL RECORDS</span>
+        <h2>Riwayat Transaksi</h2>
+      </div>
+      <span class="decorative">✧</span>
+    </div>
+
+    <div class="history-filter">
+      <select id="filterType">
+        <option value="all">Semua transaksi</option>
+        <option value="income">Pemasukan</option>
+        <option value="expense">Pengeluaran</option>
+        <option value="saving">Tabungan</option>
+      </select>
+    </div>
+
+    <div id="history" class="history-list">
+      <div class="empty-state">
+        <span>✧</span>
+        <p>Belum ada transaksi.</p>
+        <small>Catatan keuanganmu akan muncul di sini.</small>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <div class="footer-mark">E.</div>
+    <h3>Tabungan masa depan</h3>
+    <p>Save beautifully. Live gracefully.</p>
+    <small>© 2026 project cipa · Personal Finance Journal</small>
+  </footer>
+
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
